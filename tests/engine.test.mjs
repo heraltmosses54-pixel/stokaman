@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {forecastDaily,analyzeProduct,optimizeBudget,answerQuestion,parseCsv} from '../src/engine.js';
+assert.equal(forecastDaily([2,3,4,5],7).length,7);
+assert.ok(forecastDaily(Array(21).fill(10),7).every(v=>v>8&&v<12));
+const low=analyzeProduct({name:'Oil',stock:2,cost:10,price:15,leadDays:2,expiryDays:90,sales:Array(28).fill(5)});
+assert.equal(low.action,'Reorder now');assert.ok(low.suggestedOrder>0);
+const expiry=analyzeProduct({name:'Milk',stock:100,cost:10,price:15,leadDays:1,expiryDays:3,sales:Array(28).fill(2)});
+assert.equal(expiry.action,'Promote first');assert.ok(expiry.expiryRisk>.8);
+const plan=optimizeBudget([low],100);assert.ok(plan.spent<=100);
+assert.match(answerQuestion('Apa yang kedaluwarsa?',[low,expiry],100),/Milk/);
+assert.equal(parseCsv('name,category,stock,cost,price,leadDays,expiryDays,sales\nTea,Drink,5,10,15,2,30,1|2|3')[0].sales.length,3);
+console.log('7 tests passed');
