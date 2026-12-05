@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StokAman — AI stock decisions for small shops</title><link rel="stylesheet" href="src/styles.css"></head>
+<body>
+<header><div class="brand"><div class="mark">S</div><div><h1>StokAman</h1><p>AI stock decisions for small shops</p></div></div>
+<div class="head-actions"><span class="pill">On-device AI · no API key</span><button id="exportBtn">Export plan CSV</button></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">FOR WARUNG & SMALL RETAIL</p><h2>Know what to reorder, promote, or leave alone — before money gets trapped on the shelf.</h2>
+<p>StokAman forecasts demand, expiry risk and reorder points from sales history, then turns a limited budget into an explainable buying plan.</p></div>
+<div class="hero-card"><span>Today’s priority</span><strong id="priorityName">—</strong><p id="priorityReason"></p><div class="bar"><i id="priorityBar"></i></div></div></section>
+
+<section class="kpis">
+<article><span>Products tracked</span><strong id="kpiProducts">0</strong><small>across 6 categories</small></article>
+<article><span>Reorder now</span><strong id="kpiReorder">0</strong><small>at/below reorder point</small></article>
+<article><span>Expiry risk</span><strong id="kpiExpiry">0</strong><small>promote before buying more</small></article>
+<article><span>Profit protected</span><strong id="kpiProfit">Rp0</strong><small>next 7 days, estimated</small></article>
+</section>
+
+<section class="grid">
+<div class="panel wide"><div class="panel-head"><div><h3>Decision board</h3><p>Ranked by urgency, expiry risk and margin.</p></div>
+<select id="filter"><option value="all">All actions</option><option>Reorder now</option><option>Promote first</option><option>Plan reorder</option><option>Monitor</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Stock</th><th>Forecast / day</th><th>Days left</th><th>Expiry risk</th><th>Action</th><th>Order</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+
+<aside class="panel"><h3>Budget optimizer</h3><p>Choose cash available. StokAman ranks orders by decision value per rupiah.</p>
+<label>Budget <output id="budgetOut"></output></label><input id="budget" type="range" min="100000" max="3000000" step="50000" value="1000000">
+<div id="plan" class="plan"></div><div class="plan-total"><span>Total</span><strong id="planTotal"></strong></div>
+<button id="applyPlan" class="primary">Apply plan to stock</button></aside>
+</section>
+
+<section class="grid">
+<div class="panel"><h3>Ask StokAman</h3><p>Natural questions in English or Bahasa Indonesia. Answers use only your shop data.</p>
+<div class="ask"><input id="question" value="What should I reorder first?"><button id="askBtn" class="primary">Ask</button></div>
+<div class="chips"><button data-q="Apa yang paling berisiko kedaluwarsa?">Expiry risk</button><button data-q="How should I use my budget?">Budget plan</button><button data-q="Which product protects the most profit?">Profit</button></div>
+<p id="answer" class="answer"></p></div>
+
+<div class="panel"><h3>Forecast explorer</h3><p id="chartTitle"></p><canvas id="chart" width="720" height="260"></canvas>
+<div class="legend"><span><i class="dot actual"></i>Sales history</span><span><i class="dot forecast"></i>14-day forecast</span></div></div>
+</section>
+
+<section class="panel"><div class="panel-head"><div><h3>Import your shop data</h3><p>CSV columns: name,category,stock,cost,price,leadDays,expiryDays,sales — sales separated by |</p></div>
+<label class="file">Import CSV<input id="csv" type="file" accept=".csv"></label></div>
+<p class="note">Privacy by design: calculations run in the browser. No customer data, no account, and no external AI API are required. Forecasts are decision support, not guarantees.</p></section>
+</main><footer>Built for SLAY HACKS 2026 · Explainable on-device forecasting · Demo data is synthetic</footer>
+<script type="module" src="src/app.js"></script></body></html>
