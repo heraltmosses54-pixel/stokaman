@@ -1,0 +1,23 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#f4f1e8;color:#17231d}
+header{height:76px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;background:#123c2b;color:white}
+.brand,.head-actions{display:flex;align-items:center;gap:14px}.mark{width:44px;height:44px;border-radius:13px;background:#f2c94c;color:#123c2b;display:grid;place-items:center;font-size:26px;font-weight:900}
+h1{margin:0;font-size:25px}header p{margin:2px 0 0;color:#cfe3d8}.pill{border:1px solid #ffffff55;padding:8px 12px;border-radius:999px;font-size:13px}
+button,.file{border:1px solid #123c2b;background:white;color:#123c2b;padding:10px 15px;border-radius:11px;font-weight:750;cursor:pointer}
+.primary{background:#123c2b;color:white;width:100%}main{max-width:1320px;margin:auto;padding:30px 24px 44px}
+.hero{display:grid;grid-template-columns:1.65fr .85fr;gap:24px;align-items:stretch;margin-bottom:22px}
+.hero>div,.panel,.kpis article{background:white;border:1px solid #ddd6c7;border-radius:22px;box-shadow:0 10px 28px #3b332211}
+.hero>div{padding:30px}.eyebrow{color:#b7791f;font-weight:900;letter-spacing:.14em;font-size:12px}h2{font-size:42px;line-height:1.08;margin:8px 0 14px;max-width:800px}
+.hero p{color:#5d6b63;font-size:17px;line-height:1.55}.hero-card{background:#123c2b!important;color:white}.hero-card span{color:#f2c94c;font-weight:800}.hero-card strong{display:block;font-size:34px;margin:14px 0 6px}.hero-card p{color:#d9e8df}
+.bar{height:12px;background:#ffffff2b;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#f2c94c;border-radius:99px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.kpis article{padding:20px}.kpis span,.kpis small{display:block;color:#6b776f}.kpis strong{display:block;font-size:34px;margin:8px 0 4px}
+.grid{display:grid;grid-template-columns:1.65fr .85fr;gap:22px;margin-bottom:22px}.panel{padding:24px}.panel h3{margin:0 0 8px;font-size:23px}.panel p{color:#637168;line-height:1.5}
+.panel-head{display:flex;justify-content:space-between;align-items:start;gap:18px}select,input{font:inherit}select{padding:10px;border-radius:10px;border:1px solid #cbd5ce;background:white}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #ece7da;white-space:nowrap}th{color:#718078;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+tbody tr{cursor:pointer}tbody tr:hover{background:#faf7ef}.badge{padding:6px 9px;border-radius:999px;font-size:12px;font-weight:850}.Reorder{background:#fee2e2;color:#991b1b}.Promote{background:#fef3c7;color:#92400e}.Plan{background:#dbeafe;color:#1e40af}.Monitor{background:#dcfce7;color:#166534}
+.score{font-weight:900;color:#123c2b}label{display:flex;justify-content:space-between;font-weight:800;margin:20px 0 8px}input[type=range]{width:100%;accent-color:#123c2b}
+.plan{display:grid;gap:10px;margin:18px 0}.plan div{display:flex;justify-content:space-between;gap:12px;background:#f7f4ec;padding:12px;border-radius:12px}.plan-total{display:flex;justify-content:space-between;border-top:1px solid #e5dfd2;padding:14px 0;margin-bottom:14px}
+.ask{display:flex;gap:10px}.ask input{flex:1;padding:12px;border:1px solid #cbd5ce;border-radius:11px}.ask .primary{width:auto}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chips button{padding:8px 11px}
+.answer{background:#eef7f1;border-left:5px solid #2f7d57;padding:16px;border-radius:12px;color:#234233!important;min-height:76px}
+canvas{width:100%;height:auto;background:#fbfaf6;border:1px solid #eee7d8;border-radius:16px}.legend{display:flex;gap:20px;color:#637168;margin-top:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.actual{background:#123c2b}.forecast{background:#e9a23b}
+.file input{display:none}.note{margin-bottom:0}footer{text-align:center;color:#718078;padding:24px}
+@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}h2{font-size:34px}.pill{display:none}}
